@@ -45,10 +45,40 @@
             </div>
         </section>
 
-        <section id="planner">
-            <h2>Planner</h2>
-            <p>Hier komt straks jouw interactieve studieplanner.</p>
-        </section>
+       
+<section id="planner">
+    <h2>Mijn studieplanner</h2>
+    <p>Voeg je schooltaken en deadlines toe.</p>
+
+    <form id="taskForm">
+        <input
+            type="text"
+            id="taskName"
+            placeholder="Welke taak moet je doen?"
+            required
+        >
+
+        <select id="taskSubject" required>
+            <option value="">Kies een vak</option>
+            <option value="Wiskunde">Wiskunde</option>
+            <option value="Nederlands">Nederlands</option>
+            <option value="Engels">Engels</option>
+            <option value="Biologie">Biologie</option>
+            <option value="Natuurkunde">Natuurkunde</option>
+            <option value="Scheikunde">Scheikunde</option>
+            <option value="Informatica">Informatica</option>
+            <option value="Anders">Anders</option>
+        </select>
+
+        <input type="date" id="taskDate" required>
+
+        <button type="submit">Taak toevoegen</button>
+    </form>
+
+    <h3>Mijn taken</h3>
+    <div id="taskList"></div>
+</section>
+
 
         <section id="flashcards">
             <h2>Flashcards</h2>
