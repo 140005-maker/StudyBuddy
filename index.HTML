@@ -1,106 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyBuddy</title>
+    <title>StudySmart | Study Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <h1>StudyBuddy</h1>
-        <p>Jouw persoonlijke studie vriend</p>
+    <header class="topbar">
+        <a href="#dashboard" class="logo">Study<span>Smart.</span></a>
+        <p>Jouw persoonlijke studieomgeving</p>
     </header>
 
-    <nav>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#planner">Planner</a>
-        <a href="#flashcards">Flashcards</a>
-        <a href="#grades">Cijfers</a>
-        <a href="#progress">Voortgang</a>
-    </nav>
+    <div class="layout">
 
-    <main>
-        <section id="dashboard">
-            <h2>Welkom bij StudyBuddy!</h2>
-            <p>Plan je schoolwerk, oefen je leerstof en houd je voortgang bij.</p>
+        <aside class="sidebar">
+            <h3>MENU</h3>
 
-            <div class="cards">
-                <div class="card">
-                    <h3>Mijn planner</h3>
-                    <p>De plek waar jij je taken en dagen organiseerd.</p>
-                </div>
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
 
-                <div class="card">
-                    <h3>Mijn flashcards</h3>
-                    <p>Leer nieuwe begrippen en woordjes.</p>
-                </div>
+            <a href="#planner" class="nav-link">
+                <span>▣</span> Studieplanner
+            </a>
 
-                <div class="card">
-                    <h3>Mijn cijfers</h3>
-                    <p>Voer in, bekijk en bereken je cijfers.</p>
-                </div>
+            <a href="#flashcards" class="nav-link">
+                <span>▤</span> Flashcards
+            </a>
+
+            <a href="#quiz" class="nav-link">
+                <span>✎</span> Quiz
+            </a>
+
+            <a href="#progress" class="nav-link">
+                <span>◷</span> Voortgang
+            </a>
+
+            <div class="sidebar-bottom">
+                <p>StudySmart © 2026</p>
             </div>
-        </section>
+        </aside>
 
-       
-        <section id="planner">
-            <h2>Mijn studieplanner</h2>
-            <p>Voeg je schooltaken en deadlines toe.</p>
+        <main class="content">
 
-         <form id="taskForm">
-        <input
-            type="text"
-            id="taskName"
-            placeholder="Welke taak moet je doen?"
-            required
-        >
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page">
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">JOUW STUDIEOMGEVING</p>
+                        <h1>Welkom bij StudySmart!</h1>
+                        <p>Organiseer je schoolwerk en bereik je doelen.</p>
+                    </div>
+                    <div class="welcome-icon">✦</div>
+                </div>
 
-        <select id="taskSubject" required>
-            <option value="">Kies een vak</option>
-            <option value="Wiskunde">Wiskunde</option>
-            <option value="Nederlands">Nederlands</option>
-            <option value="Engels">Engels</option>
-            <option value="Biologie">Biologie</option>
-            <option value="Natuurkunde">Natuurkunde</option>
-            <option value="Scheikunde">Scheikunde</option>
-            <option value="Informatica">Informatica</option>
-            <option value="Anders">Anders</option>
-        </select>
+                <h2>Jouw overzicht</h2>
 
-        <input type="date" id="taskDate" required>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Alle taken</p>
+                        <h2 id="totalTasks">0</h2>
+                        <span>In je planner</span>
+                    </div>
 
-        <button type="submit">Taak toevoegen</button>
-    </form>
+                    <div class="stat-card">
+                        <p>Afgeronde taken</p>
+                        <h2 id="completedTasks">0</h2>
+                        <span>Goed bezig!</span>
+                    </div>
 
-    <h3>Mijn taken</h3>
-    <div id="taskList"></div>
-</section>
+                    <div class="stat-card">
+                        <p>Flashcards</p>
+                        <h2 id="totalFlashcards">0</h2>
+                        <span>Om te oefenen</span>
+                    </div>
 
+                    <div class="stat-card">
+                        <p>Quizgemiddelde</p>
+                        <h2 id="averageScore">0%</h2>
+                        <span>Van je gemaakte quizzen</span>
+                    </div>
+                </div>
 
-        <section id="flashcards">
-            <h2>Flashcards</h2>
-            <p>Hier kun je straks je eigen flashcards oefenen.</p>
-        </section>
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h2>Mijn taken</h2>
+                            <a href="#planner">Bekijk alles →</a>
+                        </div>
+                        <div id="dashboardTasks">
+                            <p class="empty-message">Je hebt nog geen taken.</p>
+                        </div>
+                    </div>
 
-        <section id="grades">
-            <h2>Mijn cijfers</h2>
-            <p>Hier kun je straks je cijfers invoeren, bekijken en berekenen</p>
-        </section>
+                    <div class="panel">
+                        <h2>Mijn voortgang</h2>
+                        <div class="progress-circle">
+                            <span id="dashboardPercentage">0%</span>
+                        </div>
+                        <p class="center-text">Van je taken afgerond</p>
+                    </div>
+                </div>
+            </section>
 
-        <section id="progress">
-            <h2>Voortgang</h2>
-            <p>Hier kun je straks je studievoortgang bekijken.</p>
-        </section>
-    </main>
+            <!-- PLANNER -->
+            <section id="planner" class="page">
+                <div class="page-heading">
+                    <p class="eyebrow">ORGANISEER JE SCHOOLWERK</p>
+                    <h1>Studieplanner</h1>
+                    <p>Voeg je schooltaken toe en houd je deadlines bij.</p>
+                </div>
 
-    <footer>
-        <p>StudyBuddy © 2026</p>
-    </footer>
+                <div class="panel">
+                    <h2>Nieuwe taak toevoegen</h2>
 
-    <script src="script.js"></script>
+                    <form id="taskForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="taskName">Taak</label>
+                            <input
+                                type="text"
+                                id="taskName"
+                                placeholder="Bijvoorbeeld: Hoofdstuk 4 leren"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskSubject">Schoolvak</label>
+                            <select id="taskSubject" required>
+                                <option value="">Kies een vak</option>
+                                <option>Wiskunde</option>
+                                <option>Nederlands</option>
+                                <option>Engels</option>
+                                <option>Biologie</option>
+                                <option>Natuurkunde</option>
+                                <option>Scheikunde</option>
+                                <option>Informatica</option>
+                                <option>Duits</option>
+                                <option>Geschiedenis</option>
+                                <option>Anders</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Deadline</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            + Taak toevoegen
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Mijn taken</h2>
+                        <select id="taskFilter" aria-label="Filter taken">
+                            <option value="all">Alle taken</option>
+                            <option value="open">Nog te doen</option>
+                            <option value="completed">Afgerond</option>
+                        </select>
+                    </div>
+
+                    <div id="taskList">
+                        <p class="empty-message">Je hebt nog geen taken toegevoegd.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLASHCARDS -->
+            <section id="flashcards" class="page">
+                <div class="page-heading">
+                    <p class="eyebrow">LEER OP JE EIGEN TEMPO</p>
+                    <h1>Flashcards</h1>
+                    <p>Maak je eigen leerkaartjes en oefen je begrippen.</p>
+                </div>
+
+                <div class="panel">
+                    <h2>Nieuwe flashcard maken</h2>
+
+                    <form id="flashcardForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="questionInput">Begrip of vraag</label>
+                            <input
+                                type="text"
+                                id="questionInput"
+                                placeholder="Bijvoorbeeld: Fotosynthese"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="answerInput">Betekenis of antwoord</label>
+                            <input
+                                type="text"
+                                id="answerInput"
+                                placeholder="Wat betekent het?"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            + Flashcard toevoegen
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Mijn leerkaartjes</h2>
+                        <span id="flashcardCounter">0 kaartjes</span>
+                    </div>
+
+                    <p class="hint">Klik op een kaartje om het antwoord te bekijken.</p>
+
+                    <div id="flashcardList" class="flashcard-grid">
+                        <p class="empty-message">Je hebt nog geen flashcards.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUIZ -->
+            <section id="quiz" class="page">
+                <div class="page-heading">
+                    <p class="eyebrow">TEST JE KENNIS</p>
+                    <h1>Study Quiz</h1>
+                    <p>Beantwoord de vragen en ontdek hoeveel je weet.</p>
+                </div>
+
+                <div class="panel quiz-panel">
+                    <div class="panel-heading">
+                        <h2>Algemene kennisquiz</h2>
+                        <span id="quizProgress">Vraag 0 van 5</span>
+                    </div>
+
+                    <div id="quizContent">
+                        <p>Test je kennis met vijf meerkeuzevragen.</p>
+                        <button id="startQuiz" class="primary-button">
+                            Start de quiz
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Jouw laatste resultaat</h2>
+                    <p id="lastQuizResult">Je hebt nog geen quiz gemaakt.</p>
+                </div>
+            </section>
+
+            <!-- VOORTGANG -->
+            <section id="progress" class="page">
+                <div class="page-heading">
+                    <p class="eyebrow">BLIJF JEZELF VERBETEREN</p>
+                    <h1>Mijn voortgang</h1>
+                    <p>Bekijk wat je al hebt bereikt.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Taken afgerond</p>
+                        <h2 id="progressCompleted">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Taken open</p>
+                        <h2 id="progressOpen">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Flashcards gemaakt</p>
+                        <h2 id="progressCards">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Quizzen gemaakt</p>
+                        <h2 id="progressQuizzes">0</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Taakvoortgang</h2>
+                    <div class="progress-bar">
+                        <div id="progressBarFill"></div>
+                    </div>
+                    <p id="progressText">0% van je taken afgerond.</p>
+                </div>
+
+                <div class="panel">
+                    <h2>Quizresultaten</h2>
+                    <div id="quizHistory">
+                        <p class="empty-message">Je hebt nog geen quizzen gemaakt.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
 
 </body>
 </html>
